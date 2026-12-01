@@ -4,5 +4,6 @@
 
     ./direnv.nix
     ./node.nix
+    ./packages.nix
   ];
 }

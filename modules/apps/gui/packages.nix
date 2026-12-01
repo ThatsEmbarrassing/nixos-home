@@ -17,7 +17,6 @@ in
   home.packages = with pkgs; [
     obsidian
     discord
-    yaak
     vivaldi
     vivaldi-ffmpeg-codecs
 
