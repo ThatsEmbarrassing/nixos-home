@@ -4,6 +4,7 @@
     ./cli
     ./cosmic
     ./flatpak
+    ./desktop
 
     ./packages.nix
     ./fonts.nix

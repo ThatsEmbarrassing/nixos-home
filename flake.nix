@@ -29,6 +29,9 @@
       url = "github:UniClipboard/UniClipboard/v1.6.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    cava-bg.url = "github:leriart/cava-bg";
+
   };
 
   outputs =
@@ -38,6 +41,7 @@
       home-manager,
       sops-nix,
       nix-flatpak,
+      cava-bg,
       ...
     }@inputs:
     let
@@ -69,6 +73,7 @@
         modules = [
           sops-nix.homeManagerModules.sops
           nix-flatpak.homeManagerModules.nix-flatpak
+          cava-bg.homeManagerModules.cava-bg
           ./home.nix
         ];
       };
