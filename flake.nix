@@ -30,10 +30,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    cava-bg.url = "github:leriart/cava-bg";
-
+    cava-bg = {
+      url = "github:leriart/cava-bg";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-
   outputs =
     {
       nixpkgs,
@@ -69,6 +70,7 @@
           inherit user;
           inherit arch;
           inherit unstable;
+          root = ./.;
         };
         modules = [
           sops-nix.homeManagerModules.sops
