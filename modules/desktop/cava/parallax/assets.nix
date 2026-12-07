@@ -12,6 +12,8 @@ pkgs.runCommand "cava-bg-parallax-assets"
     nativeBuildInputs = [ pythonEnv ];
   }
   ''
+    export PYTHONPATH="${./generator}"
+
     python3 ${./generator/main.py} \
       --wallpaper "${assetsDir}/wallpaper.jpg" \
       --sky "${assetsDir}/planet_sky.jpg" \
