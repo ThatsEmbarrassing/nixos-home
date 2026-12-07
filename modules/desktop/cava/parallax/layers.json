@@ -1,0 +1,80 @@
+{
+  "palette": {
+    "include": ["sky", "mountains", "fog"]
+  },
+  "layers": [
+    {
+      "name": "sky",
+      "file": "sky.png",
+      "enabled": true,
+      "layer_type": "static",
+      "z_index": 0,
+      "depth": 0.0,
+      "opacity": 1.0,
+      "blend_mode": "Normal",
+      "offset": [0.0, 0.0],
+      "parallax_speed": 0.0,
+      "audio": {
+        "enabled": false
+      },
+      "mouse": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "mountains",
+      "file": "mountains.png",
+      "enabled": true,
+      "layer_type": "static",
+      "z_index": 2,
+      "depth": 0.8,
+      "opacity": 1.0,
+      "blend_mode": "Normal",
+      "offset": [0.0, 0.0],
+      "parallax_speed": 0.5,
+      "audio": {
+        "enabled": true,
+        "frequency_zone": "Low",
+        "response_curve": "Smooth",
+        "amplitude_sensitivity": 0.4,
+        "transform": {
+          "shift": false,
+          "scale": true,
+          "rotate": false,
+          "scale_amount": 0.06
+        }
+      },
+      "mouse": {
+        "enabled": true,
+        "sensitivity": 0.35,
+        "max_offset": [20.0, 10.0]
+      }
+    },
+    {
+      "name": "fog",
+      "file": "fog.png",
+      "enabled": true,
+      "layer_type": "static",
+      "z_index": 3,
+      "depth": 1.0,
+      "opacity": 0.45,
+      "blend_mode": "Screen",
+      "offset": [0.0, 0.45],
+      "parallax_speed": 0.9,
+      "audio": {
+        "enabled": false
+      },
+      "mouse": {
+        "enabled": true,
+        "sensitivity": 0.4,
+        "max_offset": [45.0, 15.0]
+      },
+      "animation": {
+        "enabled": true,
+        "type": "Float",
+        "speed": 0.15,
+        "amplitude": 0.15
+      }
+    }
+  ]
+}
