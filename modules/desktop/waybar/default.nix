@@ -1,4 +1,26 @@
-{ ... }: {
+{ config, ... }:
+let
+  colors = config.myTheme.colors.semantic;
+
+  colorDefinitions = ''
+    @define-color success ${colors.success}
+    @define-color idle ${colors.idle}
+    @define-color warning ${colors.warning}
+    @define-color critical ${colors.critical}
+    @define-color info ${colors.info}
+  '';
+in
+{
+  imports = [
+    ./components
+
+    ./options.nix
+  ];
+
+  waybar.components = {
+    cpu.enable = true;
+  };
+
   programs.waybar = {
     enable = true;
     systemd = {
@@ -12,22 +34,15 @@
         position = "top";
         height = 28;
         spacing = 8;
-
-        modules-left = [
-          "cpu"
-          "memory"
-        ];
-
-        modules-center = [
-          "clock"
-        ];
-
-        modules-right = [
-          "network"
-          "pulseaudio"
-          "tray"
-        ];
       };
     };
+
+    style = ''
+      ${colorDefinitions}
+
+      ${builtins.readFile ./styles/style.css}
+
+      ${config.waybar.styles}
+    '';
   };
 }
