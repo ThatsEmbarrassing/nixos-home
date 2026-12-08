@@ -1,0 +1,62 @@
+#custom-cpu,
+#custom-gpu,
+#custom-ram,
+#custom-disk {
+  padding: 0 10px;
+  margin: 0 3px;
+  color: @info;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+
+  transition:
+    color 200ms ease-in-out,
+    background-color 200ms ease-in-out,
+    border-color 200ms ease-in-out;
+}
+
+#custom-cpu.idle,
+#custom-gpu.idle,
+#custom-ram.idle,
+#custom-disk.idle {
+  color: @idle;
+  border-color: @idle;
+}
+
+#custom-cpu.normal,
+#custom-gpu.normal,
+#custom-ram.normal,
+#custom-disk.normal {
+  color: @success;
+  border-color: @success;
+}
+
+#custom-cpu.warning,
+#custom-gpu.warning,
+#custom-ram.warning,
+#custom-disk.warning {
+  color: @warning;
+  border-color: @warning;
+  background-color: alpha(@warning, 0.12);
+}
+
+#custom-cpu.critical,
+#custom-gpu.critical,
+#custom-ram.critical,
+#custom-disk.critical {
+  color: @critical;
+  border-color: @critical;
+  background-color: alpha(@critical, 0.18);
+}
+
+tooltip {
+  background-color: rgba(24, 24, 37, 0.95);
+  border: 1px solid alpha(@info, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+  font-size: 12px;
+}
