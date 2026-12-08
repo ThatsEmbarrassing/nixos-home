@@ -34,6 +34,11 @@
       url = "github:leriart/cava-bg";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stylix = {
+      url = "github:nix-community/stylix/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
@@ -43,6 +48,7 @@
       sops-nix,
       nix-flatpak,
       cava-bg,
+      stylix,
       ...
     }@inputs:
     let
@@ -76,6 +82,7 @@
           sops-nix.homeManagerModules.sops
           nix-flatpak.homeManagerModules.nix-flatpak
           cava-bg.homeManagerModules.cava-bg
+          stylix.homeModules.stylix
           ./home.nix
         ];
       };
