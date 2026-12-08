@@ -1,6 +1,9 @@
 { pkgs, root }:
 let
-  assetsDir = "${root}/assets";
+  assetsDir = builtins.path {
+    path = "${root}/assets";
+    name = "cava-bg-source-assets";
+  };
 
   pythonEnv = pkgs.python3.withPackages (ps: [
     ps.opencv4
