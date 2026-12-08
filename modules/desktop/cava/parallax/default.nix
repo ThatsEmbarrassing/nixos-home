@@ -16,7 +16,7 @@ in
 
     mousee.enabled = false;
 
-    layers = import ./layers {
+    layers = import ./layers.nix {
       layersDir = assets;
     };
   };
